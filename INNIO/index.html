@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Power Generation Equipment &amp; Energy Solutions | INNIO</title>
+<meta name="description" content="INNIO is empowering the energy transition with Jenbacher and Waukesha engines, myplant digital solutions and lifecycle services that are reliable, efficient and sustainable." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --purple: #6721ff;
+    --ink: #1f1f27;
+    --lilac: #f3edff;
+    --white: #ffffff;
+    --green: #24db82;
+    --muted: rgba(31, 31, 39, 0.68);
+    --line: rgba(31, 31, 39, 0.12);
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Inter Tight", "Geist", system-ui, sans-serif; color: var(--ink); background: var(--white); line-height: 1.55; font-size: 16px; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: min(1240px, 100% - 40px); margin-inline: auto; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--purple); }
+  h1, h2, h3 { line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; font-weight: 600; }
+  h2 { font-size: clamp(30px, 4vw, 48px); }
+  section { padding-block: clamp(64px, 9vw, 120px); }
+
+  /* Header */
+  .top { position: absolute; inset: 0 0 auto; z-index: 10; color: var(--white); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 84px; }
+  .logo img { height: 28px; width: auto; }
+  .nav { display: flex; gap: 28px; font-size: 15px; font-weight: 500; }
+  .nav a { opacity: .9; }
+  .nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 6px; }
+  .cta { display: inline-flex; align-items: center; gap: 10px; background: var(--purple); color: var(--white); font-weight: 600; font-size: 15px; padding: 12px 20px; border-radius: 999px; transition: transform .2s; }
+  .cta:hover { transform: translateY(-1px); }
+  .cta svg { width: 16px; height: 16px; }
+  @media (max-width: 900px) { .nav { display: none; } }
+
+  /* Hero */
+  .hero { position: relative; min-height: min(92vh, 820px); display: flex; align-items: flex-end; color: var(--white); padding: 0; overflow: hidden; }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(31,31,39,.82) 0%, rgba(31,31,39,.55) 55%, rgba(31,31,39,.25) 100%), linear-gradient(180deg, rgba(31,31,39,.5) 0%, transparent 30%); }
+  .hero .wrap { position: relative; z-index: 1; padding-block: 0 clamp(48px, 8vw, 96px); }
+  .hero h1 { font-size: clamp(34px, 5.4vw, 72px); max-width: 17ch; }
+  .hero p { margin-top: 20px; max-width: 52ch; font-size: 18px; opacity: .9; }
+  .hero .row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+  .ghost { display: inline-flex; align-items: center; padding: 12px 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,.5); font-weight: 600; font-size: 15px; }
+  .ghost:hover { background: rgba(255,255,255,.1); }
+
+  /* Brands strip */
+  .brands { background: var(--ink); color: var(--white); padding-block: 28px; }
+  .brands .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; }
+  .brands span { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
+  .brands .logos { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+  .brands img { height: 26px; width: auto; opacity: .9; }
+
+  /* Stats */
+  .stats-head { display: grid; gap: 16px; max-width: 760px; }
+  .stats-head p { color: var(--muted); font-size: 18px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 56px; border-top: 1px solid var(--line); }
+  .stat { padding: 32px 32px 0 0; display: flex; flex-direction: column; gap: 14px; }
+  .stat + .stat { padding-left: 32px; border-left: 1px solid var(--line); }
+  .stat strong { font-size: clamp(40px, 5vw, 64px); font-weight: 600; letter-spacing: -0.03em; color: var(--purple); line-height: 1; }
+  .stat p { color: var(--muted); }
+  .stat cite { font-style: normal; font-size: 13px; color: var(--muted); opacity: .8; }
+  @media (max-width: 800px) { .stats { grid-template-columns: 1fr; } .stat + .stat { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); margin-top: 32px; } }
+
+  /* Projects */
+  .projects { background: var(--lilac); }
+  .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 48px; }
+  .section-head > div { display: grid; gap: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--white); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: transform .25s, box-shadow .25s; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -20px rgba(103,33,255,.35); }
+  .card img { aspect-ratio: 16/9; object-fit: cover; width: 100%; }
+  .card .body { padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .card h3 { font-size: 20px; }
+  .card p { color: var(--muted); font-size: 15px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .tag { align-self: flex-start; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; padding: 4px 10px; border-radius: 999px; background: var(--lilac); color: var(--purple); margin-top: auto; }
+
+  /* People */
+  .people-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  @media (max-width: 1000px) { .people-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .people-grid { grid-template-columns: 1fr; } }
+  .person { display: flex; flex-direction: column; gap: 14px; }
+  .person img { aspect-ratio: 4/5; object-fit: cover; border-radius: var(--radius); background: var(--lilac); }
+  .person h3 { font-size: 18px; }
+  .person small { color: var(--muted); font-size: 14px; }
+  .person blockquote { font-size: 15px; color: var(--ink); border-left: 2px solid var(--purple); padding-left: 12px; }
+
+  /* FAQ */
+  .faq { background: var(--ink); color: var(--white); }
+  .faq .eyebrow { color: var(--green); }
+  .faq-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+  @media (max-width: 900px) { .faq-layout { grid-template-columns: 1fr; } }
+  .faq-intro { position: sticky; top: 32px; display: grid; gap: 20px; }
+  .faq-intro p { color: rgba(255,255,255,.72); font-size: 17px; }
+  .faq-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .faq-tabs button { font: inherit; font-size: 14px; font-weight: 500; color: var(--white); background: transparent; border: 1px solid rgba(255,255,255,.25); padding: 8px 14px; border-radius: 999px; cursor: pointer; transition: background .2s, border-color .2s; }
+  .faq-tabs button:hover { border-color: rgba(255,255,255,.6); }
+  .faq-tabs button[aria-pressed="true"] { background: var(--purple); border-color: var(--purple); }
+  .faq-tabs button:focus-visible, .faq summary:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+  .faq-list { border-top: 1px solid rgba(255,255,255,.14); }
+  .faq details { border-bottom: 1px solid rgba(255,255,255,.14); }
+  .faq details[hidden] { display: none; }
+  .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 0; font-size: clamp(17px, 1.6vw, 20px); font-weight: 500; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary .icon { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); display: grid; place-items: center; transition: transform .3s, background .3s, border-color .3s; }
+  .faq summary .icon svg { width: 14px; height: 14px; }
+  .faq details[open] summary .icon { transform: rotate(45deg); background: var(--purple); border-color: var(--purple); }
+  .faq .answer { padding: 0 60px 28px 0; color: rgba(255,255,255,.74); display: grid; gap: 12px; }
+  .faq .answer a { color: var(--white); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--green); }
+  .faq .answer a:hover { color: var(--green); }
+  @media (max-width: 640px) { .faq .answer { padding-right: 0; } }
+
+  /* Contact */
+  .contact { background: var(--purple); color: var(--white); padding-block: clamp(56px, 7vw, 88px); }
+  .contact .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
+  .contact h2 { font-size: clamp(28px, 3.4vw, 42px); }
+  .contact p { opacity: .85; margin-top: 8px; }
+  .contact .cta { background: var(--white); color: var(--purple); }
+
+  /* Footer */
+  footer { background: var(--ink); color: rgba(255,255,255,.7); padding-block: 64px 32px; font-size: 14px; }
+  .foot { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 40px; }
+  @media (max-width: 800px) { .foot { grid-template-columns: 1fr 1fr; } }
+  .foot h4 { color: var(--white); font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+  .foot ul { list-style: none; display: grid; gap: 8px; }
+  .foot a:hover { color: var(--white); }
+  .legal { margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.12); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+  .legal ul { display: flex; flex-wrap: wrap; gap: 20px; list-style: none; }
+
+  /* Entrance */
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { opacity: 0; transform: translateY(18px); animation: rise .8s cubic-bezier(.2,.7,.2,1) forwards; }
+    .reveal:nth-child(2) { animation-delay: .12s; }
+    .reveal:nth-child(3) { animation-delay: .24s; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+  }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#"><img src="./img/innio_logo.svg" alt="INNIO" /></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#">Who We Are</a>
+      <a href="#">What We Do</a>
+      <a href="#">Sustainability</a>
+      <a href="#">Investors</a>
+      <a href="#">Media</a>
+      <a href="#">Careers</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="cta" href="#contact">Contact an Expert</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <img src="./img/INNIO_0062_2_retouched-RGB_1920.webp" alt="Aerial view of rows of containerized INNIO gas engine gensets with radiator fans" />
+    <div class="wrap">
+      <p class="eyebrow reveal" style="color:var(--green)">INNIO Group</p>
+      <h1 id="hero-title" class="reveal">INNIO is empowering the energy transition with solutions and services that are reliable, efficient and sustainable.</h1>
+      <div class="row reveal">
+        <a class="cta" href="#contact">Contact an Expert</a>
+        <a class="ghost" href="#projects">See our projects</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="brands" aria-label="Our brands">
+    <div class="wrap">
+      <span>Our brands</span>
+      <div class="logos">
+        <img src="./img/jenbacher_logo.svg" alt="Jenbacher" />
+        <img src="./img/waukesha_logo.svg" alt="Waukesha" />
+        <img src="./img/myplant-white-logo.svg" alt="myplant" />
+      </div>
+    </div>
+  </div>
+
+  <section aria-labelledby="growth-title">
+    <div class="wrap">
+      <div class="stats-head">
+        <p class="eyebrow">Business fields</p>
+        <h2 id="growth-title">Business fields and growth opportunity</h2>
+        <p>INNIO Group is well positioned to be at the center of the energy transition.</p>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <strong>&gt; 100 GW</strong>
+          <p>The global surge in AI and cloud is fueling explosive growth in data centers – with &gt; 100 GW of new capacity expected by 2030.</p>
+          <cite>IEA Energy and AI, April 2025</cite>
+        </div>
+        <div class="stat">
+          <strong>~ 2,000 TWh</strong>
+          <p>Increasing industry electrification and EV penetration drive up electricity consumption by ~ 2,000 TWh (+ 11%) by 2030, excluding data center demand and China growth.</p>
+          <cite>Bloomberg New Energy Outlook 2025</cite>
+        </div>
+        <div class="stat">
+          <strong>~ 350 Bcm</strong>
+          <p>Global LNG supply capacity is expected to increase by ~ 350 bcm by 2030, up more than 50% from 2024 levels, driven primarily by new liquefaction capacity in North America and Qatar.</p>
+          <cite>J.P. Morgan 2025</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">/ Our Project Highlights</p>
+          <h2 id="projects-title">Powering what matters</h2>
+        </div>
+        <a class="cta" href="#">All references</a>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <img src="./img/Forsa_940x528_02-768x431.jpg" alt="Peaking power plant in Great Britain" loading="lazy" />
+          <div class="body"><h3>Peaking Power Plant Enhancing National Grid Security</h3><p>In Great Britain, a peaking plant equipped with fast-start, flexible engine technology from INNIO is meeting sudden surges in demand and compensating when renewable generation is low, adding security and stability to the grid.</p><span class="tag">Case Study</span></div>
+        </article>
+        <article class="card">
+          <img src="./img/Uberarbeitet_ZS_NorthC_940x528-1-768x431.jpg" alt="Containerized Jenbacher units at NorthC Datacenters" loading="lazy" />
+          <div class="body"><h3>Dependable Energy Supply for Critical Data Center Operations</h3><p>At NorthC Datacenters in the Netherlands, our containerized solution provides reliable backup power for critical operations. With rapid installation and dual-gas capability, we help lower the carbon footprint while delivering reliable energy.</p><span class="tag">Case Study</span></div>
+        </article>
+        <article class="card">
+          <img src="./img/stadtwerke-kiel-coastal-power-plant-768x431.webp" alt="Stadtwerke Kiel coastal power plant" loading="lazy" />
+          <div class="body"><h3>Replacing Coal Fired Power with CHP in Germany</h3><p>The flexible CHP plant on the Kieler Förde with Jenbacher technology reduces CO₂ emissions by 70% – almost 1 million metric tons a year, equivalent to removing 500,000 cars from the road.</p><span class="tag">Video</span></div>
+        </article>
+        <article class="card">
+          <img src="./img/hudson-yards-new-york-city-nyc-768x431.webp" alt="Hudson Yards skyline in New York City" loading="lazy" />
+          <div class="body"><h3>Resilient Power for NYC&apos;s Iconic Development</h3><p>Hudson Yards is incorporating a 13.2 MW Jenbacher CHP system to decrease energy costs and improve resiliency across 17 million square feet of commercial and residential space.</p><span class="tag">Reference</span></div>
+        </article>
+        <article class="card">
+          <img src="./img/lower-emissions-in-canada-768x431.webp" alt="Waukesha engines operating in Canada" loading="lazy" />
+          <div class="body"><h3>Lower Emissions in Canada</h3><p>INNIO supported Ember Resources in navigating emission reduction programs while upgrading Waukesha engines already in operation to reduce their CO₂e footprint.</p><span class="tag">Case Study</span></div>
+        </article>
+        <article class="card">
+          <img src="./img/us-airport-768x431.webp" alt="Airport in Pennsylvania powered by a microgrid" loading="lazy" />
+          <div class="body"><h3>Microgrids for Safe, Robust, Efficient Power at Airport</h3><p>An airport in Pennsylvania uses Jenbacher technology in a first-of-its-kind microgrid, ensuring greater power reliability, enhancing public safety and creating cost efficiencies.</p><span class="tag">Video</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="people-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Our People</p>
+          <h2 id="people-title">One voice, moving energy forward</h2>
+        </div>
+        <a class="cta" href="#">Join our team</a>
+      </div>
+      <div class="people-grid">
+        <article class="person"><img src="./img/Hrnjica_Alen-768x480.png" alt="Portrait of Alen H." loading="lazy" /><div><h3>Alen H.</h3><small>Electrical engineer, Jenbach</small></div><blockquote>Our team, the opportunity for growth, and our vision of a sustainable energy future motivate me every day.</blockquote></article>
+        <article class="person"><img src="./img/Knapp_Christian-768x480.png" alt="Portrait of Christian K." loading="lazy" /><div><h3>Christian K.</h3><small>CNC – Cylinder grinder, Jenbach</small></div><blockquote>My son introduced me to INNIO, and now both of my sons work here, too.</blockquote></article>
+        <article class="person"><img src="./img/Champagne_Robert-768x480.png" alt="Portrait of Robert C." loading="lazy" /><div><h3>Robert C.</h3><small>Manufacturing Technician, Welland</small></div><blockquote>Take pride in your work and the quality comes easy.</blockquote></article>
+        <article class="person"><img src="./img/Copur_Halil-768x480.png" alt="Portrait of Halil C." loading="lazy" /><div><h3>Halil C.</h3><small>Welder, Jenbach</small></div><blockquote>Teamwork and a good working atmosphere are the most important things.</blockquote></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW: FAQ section -->
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-layout">
+      <div class="faq-intro">
+        <p class="eyebrow">Frequently asked questions</p>
+        <h2 id="faq-title">Everything you need to know about INNIO</h2>
+        <p>Quick answers about our company, our Jenbacher and Waukesha technology, fuels, digital solutions and service. Can&apos;t find what you&apos;re looking for? Our experts are happy to help.</p>
+        <div class="faq-tabs" role="group" aria-label="Filter questions by topic">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="company" aria-pressed="false">Company</button>
+          <button type="button" data-filter="solutions" aria-pressed="false">Solutions</button>
+          <button type="button" data-filter="fuels" aria-pressed="false">Fuels &amp; Hydrogen</button>
+          <button type="button" data-filter="service" aria-pressed="false">Service &amp; Digital</button>
+        </div>
+        <div><a class="cta" href="#contact">Ask an expert</a></div>
+      </div>
+
+      <div class="faq-list" id="faq-list">
+        <details data-topic="company" open>
+          <summary>What does INNIO do?<span class="icon" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+          <div class="answer"><p>INNIO Group is a leading provider of energy solutions and services. We develop, manufacture and service gas engines, power plant solutions and digital platforms for on-site power generation, combined heat and power (CHP) and gas compression – helping customers generate energy that is reliable, efficient and sustainable.</p></div>
+        </details>
+
+        <details data-topic="company">
+          <summary>Which brands belong to INNIO Group?<span class="icon" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+          <div class="answer"><p>INNIO Group brings together three brands: <a href="https://www.jenbacher.com">Jenbacher</a> gas engines and power solutions for electricity, heat and cooling; <a href="https://www.waukeshaengines.com">Waukesha</a> engines for gas compression and power generation in the oil and gas industry; and <strong>myplant</strong>, our digital platform for remote monitoring and asset optimization.</p></div>
+        </details>
+
+        <details data-topic="company">
+          <summary>Where is INNIO headquartered and where are its main sites?<span class="icon" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+          <div class="answer"><p>INNIO is headquartered in Jenbach, Austria, home of Jenbacher engine production. Other major operations include Welland, Ontario (Canada) and Waukesha, Wisconsin (USA), complemented by a worldwide network of sales and service locations serving customers in more than 100 countries.</p></div>
+        </details>
+
+        <details data-topic="solutions">
+          <summary>How can INNIO help power data centers?<span class="icon" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+          <div class="answer"><p>With AI and cloud driving more than 100 GW of new data center capacity by 2030, grid connections are often the bottleneck. Our containerized Jenbacher solutions provide prime, bridging and backup power on-site with fast start-up, rapid installation and dual-gas capability – as at <strong>NorthC Datacenters</strong> in the Netherlands. Waste heat can also be used for absorption cooling.</p></div>
+        </details>
+
+        <details data-topic="solutions">
+          <summary>What is combined heat and power (CHP), and why does it matter?<span class="icon" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+          <div class="answer"><p>CHP – or cogeneration – produces electricity and usable heat from a single fuel source at the point of use. By capturing heat that conventional power plants waste, overall efficiency can reach around 90%, lowering both energy costs and CO₂ emissions. The Stadtwerke Kiel plant, for example, cut CO₂ emissions by 70% after replacing coal with Jenbacher CHP.</p></div>
+        </details>
+
+        <details data-topic="solutions">
+          <summary>How do gas engines support a grid with more renewables?<span class="icon" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+          <div class="answer"><p>Wind and solar output varies with the weather. Fast-start, flexible engine plants reach full load within minutes and can cycle on and off many times a day, balancing demand peaks and covering periods of low renewable generation. Our peaking plants in Great Britain are a good example of how this adds security and stability to the grid.</p></div>
+        </details>
+
+        <details data-topic="fuels">
+          <summary>Which fuels can Jenbacher and Waukesha engines run on?<span class="icon" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+          <div class="answer"><p>Our engines run on a wide range of gaseous fuels: natural gas, flare and associated gas, biogas, landfill and sewage gas, other special gases, and hydrogen or hydrogen blends. This fuel flexibility lets customers start with today&apos;s available gas and transition to renewable or green gases over time.</p></div>
+        </details>
+
+        <details data-topic="fuels">
+          <summary>Are INNIO engines ready for hydrogen?<span class="icon" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+          <div class="answer"><p>Yes. Jenbacher engines are offered as &quot;Ready for H₂&quot;, able to operate on natural gas blended with hydrogen and to be converted for operation on up to 100% hydrogen. This protects today&apos;s investment and creates a clear path to climate-neutral operation – as planned with Stadtwerke Kiel.</p></div>
+        </details>
+
+        <details data-topic="fuels">
+          <summary>Can existing engines reduce emissions without being replaced?<span class="icon" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+          <div class="answer"><p>Often, yes. Upgrades and retrofits for engines already in operation can improve efficiency and cut CO₂e and methane emissions. In Canada, INNIO helped Ember Resources upgrade its Waukesha fleet and navigate emission reduction programs.</p></div>
+        </details>
+
+        <details data-topic="service">
+          <summary>What is myplant?<span class="icon" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+          <div class="answer"><p>myplant is INNIO&apos;s digital platform for monitoring, analyzing and optimizing engine assets. It connects plants worldwide and combines remote monitoring, predictive analytics and fleet insights to increase availability, plan maintenance proactively and reduce operating costs.</p></div>
+        </details>
+
+        <details data-topic="service">
+          <summary>What service and maintenance options does INNIO offer?<span class="icon" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+          <div class="answer"><p>We support customers across the full lifecycle: genuine parts, flexible service agreements, overhauls and reconditioned parts, upgrades and modernization, training and 24/7 remote support. Our global service network ensures help is close to wherever your plant operates.</p></div>
+        </details>
+
+        <details data-topic="company">
+          <summary>How can I contact INNIO or start a project?<span class="icon" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 1v12M1 7h12"/></svg></span></summary>
+          <div class="answer"><p>Use the <a href="#contact">Contact an Expert</a> form to send us a message and we&apos;ll get back to you to start a conversation. You can also find your nearest office under Locations &amp; Contact, or explore open positions on our Careers page.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div>
+        <h2 id="contact-title">Contact an Expert</h2>
+        <p>Send us a message and we&apos;ll contact you to start a conversation.</p>
+      </div>
+      <a class="cta" href="#">Get in touch
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><img src="./img/innio_logo.svg" alt="INNIO" style="height:26px;width:auto;margin-bottom:16px" /><p style="max-width:34ch">Empowering the energy transition with solutions and services that are reliable, efficient and sustainable.</p></div>
+      <div><h4>Who We Are</h4><ul><li><a href="#">Vision &amp; Purpose</a></li><li><a href="#">Our People &amp; Our Values</a></li><li><a href="#">Sustainability</a></li><li><a href="#">Ethics &amp; Compliance</a></li></ul></div>
+      <div><h4>What We Do</h4><ul><li><a href="#">Equipment</a></li><li><a href="#">Service</a></li><li><a href="#">Digital</a></li><li><a href="#">Our Brands</a></li></ul></div>
+      <div><h4>Media</h4><ul><li><a href="#">News</a></li><li><a href="#">Events</a></li><li><a href="#">Press Contact</a></li><li><a href="#">Careers</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 INNIO</span>
+      <ul><li><a href="#">Imprint</a></li><li><a href="#">Privacy</a></li><li><a href="#">Cookies</a></li><li><a href="#">Terms of Use</a></li><li><a href="#">Trademarks</a></li></ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const buttons = document.querySelectorAll('.faq-tabs button');
+  const items = document.querySelectorAll('#faq-list details');
+  buttons.forEach((btn) => btn.addEventListener('click', () => {
+    const f = btn.dataset.filter;
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    items.forEach((d) => { d.hidden = f !== 'all' && d.dataset.topic !== f; });
+  }));
+
+  // FAQPage structured data generated from the visible Q&A so both always match
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [...items].map((d) => ({
+      '@type': 'Question',
+      name: d.querySelector('summary').textContent.trim(),
+      acceptedAnswer: { '@type': 'Answer', text: d.querySelector('.answer').textContent.trim() },
+    })),
+  };
+  const s = document.createElement('script');
+  s.type = 'application/ld+json';
+  s.textContent = JSON.stringify(ld);
+  document.head.appendChild(s);
+</script>
+</body>
+</html>
