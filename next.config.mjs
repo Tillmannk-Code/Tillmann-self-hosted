@@ -12,6 +12,10 @@ const nextConfig = {
     '/opengraph-image': ['./assets/fonts/**'],
     '/blog/[slug]/opengraph-image': ['./assets/fonts/**'],
   },
+  // Static INNIO page lives in public/innio; serve it at the clean /innio URL.
+  async rewrites() {
+    return [{ source: '/innio', destination: '/innio/index.html' }]
+  },
   async headers() {
     return [
       {
