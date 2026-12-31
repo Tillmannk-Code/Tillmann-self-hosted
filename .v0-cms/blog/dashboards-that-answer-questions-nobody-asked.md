@@ -1,8 +1,10 @@
 ---
-title: "Most Marketing Dashboards Answer Questions Nobody Asked"
-date: "2026-07-14"
-topic: "Analytics"
-excerpt: "Dashboards get built from the data outwards, when they should be built from the decision backwards. Here is what changes when you invert it."
+title: Most Marketing Dashboards Answer Questions Nobody Asked
+excerpt: Dashboards get built from the data outwards, when they should be built
+  from the decision backwards. Here is what changes when you invert it.
+date: '2026-07-14'
+topic: Analytics
+status: published
 ---
 
 I have built, inherited and quietly decommissioned a lot of marketing dashboards. The pattern is consistent enough to state plainly: **most dashboards are built from the available data outwards, when they should be built from the decision backwards.**

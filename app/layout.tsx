@@ -13,6 +13,7 @@ import {
   serviceSchema,
   websiteSchema,
 } from '@/lib/schema'
+import { getHomepage, getOfferings, getServices } from '@/lib/site-content'
 import './globals.css'
 
 const geist = Geist({
@@ -87,11 +88,17 @@ export const viewport: Viewport = {
   themeColor: '#08090A',
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const [{ positioning }, services, offerings] = await Promise.all([
+    getHomepage(),
+    getServices(),
+    getOfferings(),
+  ])
+
   return (
     <html
       lang="en"
@@ -104,7 +111,11 @@ export default function RootLayout({
           are added by the individual routes and resolve against these by @id.
         */}
         <JsonLd
-          data={graph(personSchema(), serviceSchema(), websiteSchema())}
+          data={graph(
+            personSchema({ statement: positioning.statement, services }),
+            serviceSchema(offerings),
+            websiteSchema(),
+          )}
         />
         <SiteNav />
         <main>{children}</main>

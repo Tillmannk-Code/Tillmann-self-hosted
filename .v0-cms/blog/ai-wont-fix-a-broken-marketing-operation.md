@@ -1,8 +1,11 @@
 ---
-title: "AI Won't Fix a Broken Marketing Operation"
-date: "2026-08-04"
-topic: "Marketing"
-excerpt: "AI compounds whatever operating model you already have. If that model is sound, the gains are real and large. If it is broken, you have bought a faster way to produce the wrong work."
+title: AI Won't Fix a Broken Marketing Operation
+excerpt: AI compounds whatever operating model you already have. If that model
+  is sound, the gains are real and large. If it is broken, you have bought a
+  faster way to produce the wrong work.
+date: '2026-08-04'
+topic: Marketing
+status: published
 ---
 
 I run AI empowerment programmes for marketing teams, so this may read oddly: the majority of AI disappointment I encounter has nothing to do with the tools.

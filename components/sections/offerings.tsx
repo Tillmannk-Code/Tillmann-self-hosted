@@ -1,13 +1,15 @@
 import { ArrowUpRight, Plus } from 'lucide-react'
 import { Container } from '@/components/container'
 import { SectionHeading } from '@/components/section-heading'
-import { offerings } from '@/lib/content'
+import { getOfferings } from '@/lib/site-content'
 
 /**
  * Index-style list: big titles only, details fold out on demand. Native
  * <details> keeps every body in the DOM (crawlable, no JS required).
  */
-export function Offerings() {
+export async function Offerings() {
+  const offerings = await getOfferings()
+
   return (
     <section id="offerings" className="scroll-mt-20 py-20 md:py-28">
       <Container className="flex flex-col gap-16">

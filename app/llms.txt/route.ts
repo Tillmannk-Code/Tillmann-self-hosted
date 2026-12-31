@@ -1,23 +1,30 @@
-import {
-  contact,
-  faqs,
-  offerings,
-  positioning,
-  projects,
-  services,
-  site,
-} from '@/lib/content'
+import { site } from '@/lib/content'
 import { getAllPosts } from '@/lib/posts'
+import {
+  getFaqs,
+  getHomepage,
+  getOfferings,
+  getProjects,
+  getServices,
+} from '@/lib/site-content'
 
 // Serves /llms.txt — the llmstxt.org convention: one flat Markdown file giving
 // AI crawlers the whole site as plain text, so answers about Tillmann come from
-// his own words rather than an LLM's guess. Generated from lib/content.ts and
-// content/posts, so it cannot drift from what the pages actually say.
+// his own words rather than an LLM's guess. Generated from the CMS content in
+// .v0-cms/, so it cannot drift from what the pages actually say.
 
 export const dynamic = 'force-static'
 
-function buildDoc(): string {
-  const posts = getAllPosts()
+async function buildDoc(): Promise<string> {
+  const [posts, { positioning, contact }, services, offerings, projects, faqs] =
+    await Promise.all([
+      getAllPosts(),
+      getHomepage(),
+      getServices(),
+      getOfferings(),
+      getProjects(),
+      getFaqs(),
+    ])
 
   const lines: string[] = [
     `# ${site.name} — ${site.tagline}`,
@@ -75,8 +82,8 @@ function buildDoc(): string {
   return lines.join('\n')
 }
 
-export function GET() {
-  return new Response(buildDoc(), {
+export async function GET() {
+  return new Response(await buildDoc(), {
     headers: {
       'Content-Type': 'text/plain; charset=utf-8',
       'Cache-Control': 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400',

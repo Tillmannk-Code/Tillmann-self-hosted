@@ -4,9 +4,7 @@ import { useEffect, useState } from 'react'
 
 import { Container } from '@/components/container'
 import { SectionHeading } from '@/components/section-heading'
-import { clients } from '@/lib/content'
-
-type Client = (typeof clients)[number]
+type Client = { name: string }
 
 /** Fisher-Yates — unbiased, unlike the `sort(() => Math.random() - 0.5)` trick. */
 function shuffle(input: readonly Client[]): Client[] {
@@ -68,14 +66,14 @@ function MarqueeRow({ items, direction, duration }: RowProps) {
   )
 }
 
-export function ClientWall() {
+export function ClientWall({ clients }: { clients: Client[] }) {
   // Server and first client render use the canonical order, so hydration
   // matches; the shuffle then runs once on mount for a fresh order per load.
   const [order, setOrder] = useState<Client[]>(() => [...clients])
 
   useEffect(() => {
     setOrder(shuffle(clients))
-  }, [])
+  }, [clients])
 
   const mid = Math.ceil(order.length / 2)
   const topRow = order.slice(0, mid)

@@ -15,8 +15,8 @@ export const contentType = OG_CONTENT_TYPE
 
 // Without this the route opts into dynamic rendering and the card would be
 // generated per request instead of once at build time.
-export function generateStaticParams() {
-  return getPostSlugs().map((slug) => ({ slug }))
+export async function generateStaticParams() {
+  return (await getPostSlugs()).map((slug) => ({ slug }))
 }
 
 /**
@@ -34,7 +34,7 @@ export default async function PostOgImage({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
-  const post = getPost(slug)
+  const post = await getPost(slug)
   if (!post) notFound()
 
   return new ImageResponse(

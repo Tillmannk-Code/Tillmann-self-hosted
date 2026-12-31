@@ -1,18 +1,17 @@
 import { ImageResponse } from 'next/og'
-import { hero, site } from '@/lib/content'
+import { site } from '@/lib/content'
+import { getHomepage } from '@/lib/site-content'
 import { OG_COLORS, OG_CONTENT_TYPE, OG_SIZE, OgCard, loadOgFonts } from '@/lib/og'
 
 export const size = OG_SIZE
 export const contentType = OG_CONTENT_TYPE
 export const alt = `${site.name} — ${site.tagline}, based in ${site.location}`
 
-/**
- * Read straight off the hero so the share card can never drift out of sync
- * with the wordmark it is meant to echo.
- */
-const DISCIPLINES = hero.words
-
 export default async function SiteOgImage() {
+  // Read straight off the hero so the share card can never drift out of sync
+  // with the wordmark it is meant to echo.
+  const DISCIPLINES = (await getHomepage()).hero.words
+
   return new ImageResponse(
     (
       <OgCard

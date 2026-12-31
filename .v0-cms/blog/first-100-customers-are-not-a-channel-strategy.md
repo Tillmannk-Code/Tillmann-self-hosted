@@ -1,8 +1,11 @@
 ---
-title: "Your First 100 Customers Don't Come From a Channel Strategy"
-date: "2026-05-27"
-topic: "Marketing"
-excerpt: "Early-stage teams reach for the channel mix far too early. The first hundred customers are a learning problem, and treating them as a distribution problem burns the runway that would have funded the real answer."
+title: Your First 100 Customers Don't Come From a Channel Strategy
+excerpt: Early-stage teams reach for the channel mix far too early. The first
+  hundred customers are a learning problem, and treating them as a distribution
+  problem burns the runway that would have funded the real answer.
+date: '2026-05-27'
+topic: Marketing
+status: published
 ---
 
 The most common early-stage marketing mistake I see is a good marketing plan executed roughly a year too early.

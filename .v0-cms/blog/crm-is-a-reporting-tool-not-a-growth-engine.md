@@ -1,8 +1,11 @@
 ---
-title: "Why Your CRM Is a Reporting Tool, Not a Growth Engine"
-date: "2026-06-23"
-topic: "CRM"
-excerpt: "Almost every company I work with owns a CRM. Far fewer actually run lifecycle marketing. The gap between those two things is where most retention revenue quietly disappears."
+title: Why Your CRM Is a Reporting Tool, Not a Growth Engine
+excerpt: Almost every company I work with owns a CRM. Far fewer actually run
+  lifecycle marketing. The gap between those two things is where most retention
+  revenue quietly disappears.
+date: '2026-06-23'
+topic: CRM
+status: published
 ---
 
 Almost every company I walk into owns a CRM. Salesforce, HubSpot, Braze, something homegrown and held together with goodwill. The licence is paid, the data is flowing, someone owns the admin rights.

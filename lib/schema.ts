@@ -1,16 +1,23 @@
-import { faqs, offerings, positioning, services, site } from '@/lib/content'
+import { site } from '@/lib/content'
 import type { PostMeta } from '@/lib/post-types'
 
 /**
  * JSON-LD builders. Structured data is what lets search engines and AI
  * assistants state facts about Tillmann rather than infer them from prose —
- * every value here is drawn from lib/content.ts, never invented.
+ * every value here is drawn from lib/content.ts or the CMS, never invented.
  */
 
 const PERSON_ID = `${site.url}/#person`
 const SITE_ID = `${site.url}/#website`
 
-export function personSchema() {
+export function personSchema({
+  statement,
+  services,
+}: {
+  statement: string
+  services: { tags: string[] }[]
+}) {
+  const description = statement
   return {
     '@type': 'Person',
     '@id': PERSON_ID,
@@ -18,7 +25,7 @@ export function personSchema() {
     url: site.url,
     email: `mailto:${site.email}`,
     jobTitle: site.tagline,
-    description: positioning.statement,
+    description,
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Berlin',
@@ -42,7 +49,9 @@ export function personSchema() {
  * The consultancy itself, kept separate from the Person so an assistant asked
  * "who offers CRM consulting in Berlin" can match the service catalogue.
  */
-export function serviceSchema() {
+export function serviceSchema(
+  offerings: { title: string; body: string; link?: { href: string } }[],
+) {
   return {
     '@type': 'ProfessionalService',
     '@id': `${site.url}/#service`,
@@ -76,7 +85,7 @@ export function serviceSchema() {
  * FAQPage — the one schema type answer engines extract most directly. Lives on
  * the homepage only (where the FAQ is rendered), so it is not in the layout.
  */
-export function faqSchema() {
+export function faqSchema(faqs: { question: string; answer: string }[]) {
   return {
     '@type': 'FAQPage',
     '@id': `${site.url}/#faq`,
