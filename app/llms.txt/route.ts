@@ -10,10 +10,10 @@ import {
 
 // Serves /llms.txt — the llmstxt.org convention: one flat Markdown file giving
 // AI crawlers the whole site as plain text, so answers about Tillmann come from
-// his own words rather than an LLM's guess. Generated from the CMS content in
-// .v0-cms/, so it cannot drift from what the pages actually say.
+// his own words rather than an LLM's guess. Generated from the Sanity content,
+// so it cannot drift from what the pages actually say.
 
-export const dynamic = 'force-static'
+export const revalidate = 60
 
 async function buildDoc(): Promise<string> {
   const [posts, { positioning, contact }, services, offerings, projects, faqs] =

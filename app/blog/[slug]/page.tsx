@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { MDXRemote } from 'next-mdx-remote/rsc'
+import { PortableText } from '@portabletext/react'
 import { Container } from '@/components/container'
 import { Cta } from '@/components/cta'
 import { JsonLd } from '@/components/json-ld'
-import { mdxComponents } from '@/components/mdx-components'
+import { portableTextComponents } from '@/components/portable-text-components'
 import { blogPostingSchema, breadcrumbSchema, graph } from '@/lib/schema'
 import { formatDate, getPost, getPostNeighbours, getPostSlugs } from '@/lib/posts'
 import { site } from '@/lib/content'
@@ -101,7 +101,10 @@ export default async function PostPage({
         </p>
 
         <div className="mt-12">
-          <MDXRemote source={post.content} components={mdxComponents} />
+          <PortableText
+            value={post.content}
+            components={portableTextComponents}
+          />
         </div>
 
         {/* CTA */}
