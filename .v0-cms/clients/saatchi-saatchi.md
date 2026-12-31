@@ -1,4 +1,0 @@
----
-name: Saatchi & Saatchi
----
-

@@ -2,8 +2,9 @@
  * Fixed site configuration. Safe to import from client components.
  *
  * Editable copy (hero, services, projects, offerings, testimonials, FAQ,
- * clients, contact) and blog posts live in the v0 CMS under `.v0-cms/` and
- * are read through lib/site-content.ts and lib/posts.ts.
+ * clients, contact) and blog posts live in Sanity (project `abro2ddq`,
+ * dataset `production`) and are read through lib/site-content.ts and
+ * lib/posts.ts.
  */
 
 export const site = {
