@@ -2,9 +2,11 @@ import { ArrowDownRight } from 'lucide-react'
 import Image from 'next/image'
 import { Container } from '@/components/container'
 import { Cta } from '@/components/cta'
-import { hero, site } from '@/lib/content'
+import { site } from '@/lib/content'
+import { getHomepage } from '@/lib/site-content'
 
-export function Hero() {
+export async function Hero() {
+  const { hero } = await getHomepage()
   const [first, second, last] = hero.words
 
   return (

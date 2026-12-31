@@ -4,8 +4,8 @@ import { PostCard } from '@/components/post-card'
 import { SectionHeading } from '@/components/section-heading'
 import { getAllPosts } from '@/lib/posts'
 
-export function LatestWriting() {
-  const posts = getAllPosts().slice(0, 3)
+export async function LatestWriting() {
+  const posts = (await getAllPosts()).slice(0, 3)
 
   if (posts.length === 0) return null
 

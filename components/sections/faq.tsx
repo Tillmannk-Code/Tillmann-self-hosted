@@ -1,7 +1,7 @@
 import { Plus } from 'lucide-react'
 import { Container } from '@/components/container'
 import { SectionHeading } from '@/components/section-heading'
-import { faqs } from '@/lib/content'
+import { getFaqs } from '@/lib/site-content'
 
 /**
  * Native <details> accordion — no client JS, works without hydration, and the
@@ -9,7 +9,9 @@ import { faqs } from '@/lib/content'
  * see every answer. The visible copy is the same string emitted in the FAQPage
  * JSON-LD, which is exactly what answer engines want to cite.
  */
-export function Faq() {
+export async function Faq() {
+  const faqs = await getFaqs()
+
   return (
     <section id="faq" className="scroll-mt-16 py-20 md:py-28">
       <Container className="flex flex-col gap-10">

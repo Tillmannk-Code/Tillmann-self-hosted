@@ -2,9 +2,11 @@ import { ArrowUpRight } from 'lucide-react'
 import Image from 'next/image'
 import { Container } from '@/components/container'
 import { Cta } from '@/components/cta'
-import { contact, site } from '@/lib/content'
+import { site } from '@/lib/content'
+import { getHomepage } from '@/lib/site-content'
 
-export function Contact() {
+export async function Contact() {
+  const { contact } = await getHomepage()
   return (
     <section id="contact" className="scroll-mt-20 px-4 py-20 md:px-6 md:py-28">
       <div className="relative isolate overflow-hidden rounded-[2rem] md:rounded-[2.5rem]">

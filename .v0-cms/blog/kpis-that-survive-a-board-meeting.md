@@ -1,8 +1,10 @@
 ---
-title: "Defining KPIs That Survive Contact With a Board Meeting"
-date: "2026-05-06"
-topic: "Analytics"
-excerpt: "A marketing KPI has to hold up under questioning from people who do not care about marketing. Most do not. Here is how to build ones that do."
+title: Defining KPIs That Survive Contact With a Board Meeting
+excerpt: A marketing KPI has to hold up under questioning from people who do not
+  care about marketing. Most do not. Here is how to build ones that do.
+date: '2026-05-06'
+topic: Analytics
+status: published
 ---
 
 There is a specific and slightly brutal test for a marketing KPI: it has to survive twenty minutes of questioning from people who do not care about marketing.

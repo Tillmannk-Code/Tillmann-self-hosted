@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Container } from '@/components/container'
 import { SectionHeading } from '@/components/section-heading'
-import { testimonials } from '@/lib/content'
+import type { Testimonial } from '@/lib/site-content'
 import { cn } from '@/lib/utils'
 
 /**
@@ -30,7 +30,7 @@ const AUTOPLAY_MS = 4500
  */
 const FIRST_AUTOPLAY_MS = 2500
 
-export function Testimonials() {
+export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) {
   const quoted = testimonials.filter((t) => t.quote)
   const trackRef = useRef<HTMLUListElement>(null)
   const rootRef = useRef<HTMLDivElement>(null)

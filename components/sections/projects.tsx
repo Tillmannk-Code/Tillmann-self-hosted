@@ -1,8 +1,9 @@
 import { Container } from '@/components/container'
 import { SectionHeading } from '@/components/section-heading'
-import { projects } from '@/lib/content'
+import { getProjects } from '@/lib/site-content'
 
-export function Projects() {
+export async function Projects() {
+  const projects = await getProjects()
   return (
     <section id="work" className="scroll-mt-20 py-20 md:py-28">
       <Container className="flex flex-col gap-16">

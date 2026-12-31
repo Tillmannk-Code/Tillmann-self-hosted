@@ -2,10 +2,11 @@ import { Plus } from 'lucide-react'
 import Image from 'next/image'
 import { Container } from '@/components/container'
 import { SectionHeading } from '@/components/section-heading'
-import { services } from '@/lib/content'
+import { getServices } from '@/lib/site-content'
 import { cn } from '@/lib/utils'
 
-export function Services() {
+export async function Services() {
+  const services = await getServices()
   return (
     <section id="services" className="scroll-mt-20 py-20 md:py-28">
       <Container className="flex flex-col gap-20 md:gap-32">

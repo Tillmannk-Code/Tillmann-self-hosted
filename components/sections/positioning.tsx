@@ -1,7 +1,8 @@
 import { Container } from '@/components/container'
-import { positioning } from '@/lib/content'
+import { getHomepage } from '@/lib/site-content'
 
-export function Positioning() {
+export async function Positioning() {
+  const { positioning } = await getHomepage()
   const words = positioning.headline.split(' ')
 
   return (

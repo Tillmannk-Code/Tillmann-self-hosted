@@ -10,8 +10,8 @@ import { blogPostingSchema, breadcrumbSchema, graph } from '@/lib/schema'
 import { formatDate, getPost, getPostNeighbours, getPostSlugs } from '@/lib/posts'
 import { site } from '@/lib/content'
 
-export function generateStaticParams() {
-  return getPostSlugs().map((slug) => ({ slug }))
+export async function generateStaticParams() {
+  return (await getPostSlugs()).map((slug) => ({ slug }))
 }
 
 export async function generateMetadata({
@@ -20,7 +20,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>
 }): Promise<Metadata> {
   const { slug } = await params
-  const post = getPost(slug)
+  const post = await getPost(slug)
 
   if (!post) return {}
 
@@ -50,11 +50,11 @@ export default async function PostPage({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
-  const post = getPost(slug)
+  const post = await getPost(slug)
 
   if (!post) notFound()
 
-  const { previous, next } = getPostNeighbours(slug)
+  const { previous, next } = await getPostNeighbours(slug)
 
   return (
     <article className="pt-32 pb-20 md:pt-40 md:pb-28">

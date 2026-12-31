@@ -1,8 +1,12 @@
 ---
-title: "AI Search Is Pulling Budget Back to Owned Media"
-date: "2026-09-15"
-topic: "Marketing"
-excerpt: "For a decade the website was a brochure and the real work happened on rented platforms. AI search quietly reversed that. The site is becoming the corpus machines read, and that changes where the next marketing dollar should go."
+title: AI Search Is Pulling Budget Back to Owned Media
+excerpt: For a decade the website was a brochure and the real work happened on
+  rented platforms. AI search quietly reversed that. The site is becoming the
+  corpus machines read, and that changes where the next marketing dollar should
+  go.
+date: '2026-09-15'
+topic: Marketing
+status: published
 ---
 
 For most of the last decade, the company website was a brochure. The real work happened somewhere else — on rented platforms, inside algorithms nobody controlled, chasing reach that could be revoked in a product update. The site existed so that people who already knew you could find your pricing.

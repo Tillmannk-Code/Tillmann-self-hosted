@@ -1,8 +1,11 @@
 ---
-title: "The Lifecycle Audit I Run Before Touching Any Campaign"
-date: "2026-04-15"
-topic: "CRM"
-excerpt: "A repeatable five-day diagnostic for finding out where customer value is actually leaking — before anyone briefs another campaign or buys another tool."
+title: The Lifecycle Audit I Run Before Touching Any Campaign
+excerpt: A repeatable five-day diagnostic for finding out where customer value
+  is actually leaking — before anyone briefs another campaign or buys another
+  tool.
+date: '2026-04-15'
+topic: CRM
+status: published
 ---
 
 When a company brings me in for CRM work, the request is almost always a campaign. Re-engagement push. Better onboarding. Something for the lapsed segment.

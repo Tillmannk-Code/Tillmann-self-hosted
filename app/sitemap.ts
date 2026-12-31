@@ -3,11 +3,11 @@ import { site } from '@/lib/content'
 import { legalRoutes } from '@/lib/legal'
 import { getAllPosts } from '@/lib/posts'
 
-// Serves /sitemap.xml. Post entries are derived from content/posts, so adding
-// an .mdx file puts it in the sitemap with no further edits.
+// Serves /sitemap.xml. Post entries are derived from the CMS blog collection,
+// so publishing a post puts it in the sitemap with no further edits.
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const posts = getAllPosts()
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const posts = await getAllPosts()
 
   // Freshest post date doubles as the "last modified" signal for the two
   // listing pages, since both are rebuilt whenever a post is added.
