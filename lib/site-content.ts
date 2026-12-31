@@ -1,83 +1,124 @@
 import 'server-only'
 
 import { cache } from 'react'
-import { cms } from '@/lib/cms'
+import { sanityFetch } from '@/lib/sanity'
 
 /**
- * Editable site copy, read from the v0 CMS (`.v0-cms/`). Each loader is
- * wrapped in React `cache` so the layout's JSON-LD and the sections that
- * render the same data share one read per request/build.
+ * Editable site copy, read from Sanity. Each loader is wrapped in React
+ * `cache` so the layout's JSON-LD and the sections that render the same data
+ * share one request.
  */
 
-function byOrder<T extends { data: { order: number } }>(entries: T[]): T[] {
-  return [...entries].sort((a, b) => a.data.order - b.data.order)
+type Fact = { value: string; label: string }
+
+type HomepageDoc = {
+  heroWords: string[]
+  heroLede: string
+  positioningHeadline: string
+  positioningStatement: string
+  facts: Fact[] | null
+  contactHeading: string
+  contactBody: string
 }
 
 export const getHomepage = cache(async () => {
-  const entry = await cms.getEntry('homepage', 'home')
-  if (!entry) throw new Error('Missing homepage copy: .v0-cms/homepage/home.md')
-  const d = entry.data
+  const d = await sanityFetch<HomepageDoc | null>(
+    `*[_type == "homepage"][0]{
+      heroWords, heroLede, positioningHeadline, positioningStatement,
+      "facts": facts[]{value, label}, contactHeading, contactBody
+    }`,
+  )
+  if (!d) throw new Error('Missing homepage document in Sanity')
   return {
     hero: { words: d.heroWords as [string, string, string], lede: d.heroLede },
     positioning: {
       headline: d.positioningHeadline,
       statement: d.positioningStatement,
-      facts: d.facts,
+      facts: d.facts ?? [],
     },
     contact: { heading: d.contactHeading, body: d.contactBody },
   }
 })
 
 export const getServices = cache(async () =>
-  byOrder(await cms.getEntries('services')).map((e) => ({
-    id: e.slug,
-    title: e.data.title,
-    summary: e.data.summary,
-    image: e.data.image,
-    body: e.data.body,
-    tags: e.data.tags,
-  })),
+  sanityFetch<
+    {
+      id: string
+      title: string
+      summary: string
+      image: string
+      body: string
+      tags: string[]
+    }[]
+  >(
+    `*[_type == "service"] | order(order asc){
+      "id": slug.current, title, summary, "image": imagePath, body,
+      "tags": coalesce(tags, [])
+    }`,
+  ),
 )
 
 export const getProjects = cache(async () =>
-  byOrder(await cms.getEntries('projects')).map(({ data }) => ({
-    client: data.client,
-    title: data.title,
-    body: data.body,
-    metric: data.metric,
-    metricLabel: data.metricLabel,
-  })),
+  sanityFetch<
+    {
+      client: string
+      title: string
+      body: string
+      metric: string
+      metricLabel: string
+    }[]
+  >(
+    `*[_type == "project"] | order(order asc){
+      client, title, body, metric, metricLabel
+    }`,
+  ),
 )
 
-export type Offering = Awaited<ReturnType<typeof getOfferings>>[number]
+export type Offering = {
+  title: string
+  body: string
+  link?: { label: string; href: string }
+}
 
-export const getOfferings = cache(async () =>
-  byOrder(await cms.getEntries('offerings')).map(({ data }) => ({
-    title: data.title,
-    body: data.body,
-    link: data.link,
-  })),
-)
+export const getOfferings = cache(async () => {
+  const rows = await sanityFetch<
+    { title: string; body: string; linkLabel?: string; linkUrl?: string }[]
+  >(
+    `*[_type == "offering"] | order(order asc){
+      title, body, linkLabel, linkUrl
+    }`,
+  )
+  return rows.map<Offering>(({ title, body, linkLabel, linkUrl }) => ({
+    title,
+    body,
+    link: linkLabel && linkUrl ? { label: linkLabel, href: linkUrl } : undefined,
+  }))
+})
 
-export type Testimonial = Awaited<ReturnType<typeof getTestimonials>>[number]
+export type Testimonial = {
+  name: string
+  title?: string
+  location?: string
+  quote: string
+  lang?: string
+}
 
 export const getTestimonials = cache(async () =>
-  byOrder(await cms.getEntries('testimonials')).map(({ data }) => ({
-    name: data.name,
-    title: data.title,
-    location: data.location,
-    quote: data.quote,
-    lang: data.lang,
-  })),
+  sanityFetch<Testimonial[]>(
+    `*[_type == "testimonial"] | order(order asc){
+      name, title, location, quote, lang
+    }`,
+  ),
 )
 
 export const getFaqs = cache(async () =>
-  byOrder(await cms.getEntries('faqs')).map(({ data }) => ({
-    question: data.question,
-    answer: data.answer,
-  })),
+  sanityFetch<{ question: string; answer: string }[]>(
+    `*[_type == "faq"] | order(order asc){ question, answer }`,
+  ),
 )
 
 export const getClients = cache(async () =>
-  (await cms.getEntries('clients')).map(({ data }) => ({ name: data.name })),
+  sanityFetch<{ name: string }[]>(
+    `*[_type == "client"] | order(name asc){ name }`,
+  ),
 )

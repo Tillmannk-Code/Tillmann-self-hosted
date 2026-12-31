@@ -1,36 +1,34 @@
 import 'server-only'
 
 import { cache } from 'react'
-import { cms } from '@/lib/cms'
+import { sanityFetch } from '@/lib/sanity'
 import type { Post, PostMeta, Topic } from '@/lib/post-types'
 
 export { formatDate, TOPICS } from '@/lib/post-types'
 export type { Post, PostMeta, Topic } from '@/lib/post-types'
 
-function readTimeFor(content: string): string {
-  const words = content.trim().split(/\s+/).length
+function readTimeFor(text: string): string {
+  const words = text.trim().split(/\s+/).filter(Boolean).length
   return `${Math.max(1, Math.round(words / 220))} min read`
 }
 
+type PostDoc = Omit<Post, 'readTime'> & { plainText: string | null }
+
 /** Published posts only, newest first. Drafts never reach a public route. */
 const publishedPosts = cache(async (): Promise<Post[]> => {
-  const entries = await cms.getEntries('blog')
+  const docs = await sanityFetch<PostDoc[]>(
+    `*[_type == "post" && defined(slug.current)] | order(date desc){
+      "slug": slug.current, title, date, topic, excerpt,
+      "content": coalesce(body, []),
+      "plainText": pt::text(body)
+    }`,
+  )
 
-  return entries
-    .filter((e) => e.data.status === 'published')
-    .map((e) => {
-      const topic: Topic = e.data.topic
-      return {
-        slug: e.slug,
-        title: e.data.title,
-        date: e.data.date,
-        topic,
-        excerpt: e.data.excerpt,
-        readTime: readTimeFor(e.body),
-        content: e.body,
-      }
-    })
-    .sort((a, b) => (a.date < b.date ? 1 : -1))
+  return docs.map(({ plainText, ...post }) => ({
+    ...post,
+    topic: post.topic as Topic,
+    readTime: readTimeFor(plainText ?? ''),
+  }))
 })
 
 export async function getAllPosts(): Promise<PostMeta[]> {
